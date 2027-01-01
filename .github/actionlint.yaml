@@ -1,0 +1,14 @@
+---
+self-hosted-runner:
+  # Coreload's: https://coreload.com/sizes/
+  labels:
+    - coreload-fast-2core-4thread-8gb
+    - coreload-lite-4vcpu-8gb
+    # GitHub's own, but newer than actionlint's list.
+    - ubuntu-26.04
+
+paths:
+  .github/workflows/ci.yaml:
+    ignore:
+      # `task do` is not the shell's `do`.
+      - 'SC1010:.+'
